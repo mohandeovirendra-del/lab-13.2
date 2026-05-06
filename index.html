@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Form</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        function validateForm() {
+
+            var first = document.getElementById("first-name").value;
+            var last = document.getElementById("last-name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            if (first.length == 0 || last.length == 0 || email.length == 0 || password.length == 0) {
+                alert("Please fill out all required fields.");
+                return false;
+            }
+
+            // Check radio buttons
+            var types = document.getElementsByName("membership-type");
+            var selected = false;
+
+            for (var i = 0; i < types.length; i++) {
+                if (types[i].checked) {
+                    selected = true;
+                }
+            }
+
+            if (!selected) {
+                alert("Please select a membership type.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+
+        function clearForm() {
+            document.getElementById("membership-form").reset();
+        }
+    </script>
+
+</head>
+
+<body>
+
+<form id="membership-form" onsubmit="return validateForm()">
+
+    <h2>Membership Registration</h2>
+
+    <div class="form-group">
+        <label for="first-name">First Name:</label>
+        <input type="text" id="first-name" name="first-name">
+    </div>
+
+    <div class="form-group">
+        <label for="last-name">Last Name:</label>
+        <input type="text" id="last-name" name="last-name">
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+    </div>
+
+    <div class="form-group">
+        <label>Membership Type:</label>
+        <input type="radio" id="basic" name="membership-type" value="basic">
+        <label for="basic">Basic</label>
+
+        <input type="radio" id="premium" name="membership-type" value="premium">
+        <label for="premium">Premium</label>
+
+        <input type="radio" id="vip" name="membership-type" value="vip">
+        <label for="vip">VIP</label>
+    </div>
+
+    <button type="submit">Register</button>
+    <button type="button" onclick="clearForm()">Clear</button>
+
+</form>
+
+</body>
+</html>
